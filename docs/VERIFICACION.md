@@ -8,6 +8,7 @@ Fecha: 22 de noviembre de 2026. Entorno local: macOS, Python 3.13.2. Pruebas rea
 |---|---|
 | Línea base del ejercicio 6 | 47 pruebas aprobadas antes de adaptar la aplicación |
 | Suite final | 56 pruebas aprobadas; salida reproducible en `evidence/tests.txt` |
+| GitHub Actions | Primera ejecución remota aprobada en Ubuntu con Python 3.10 y 3.13; [ejecución 44992905199](https://github.com/ingCarlosBallesteros/proyecto-final-aerolineas/actions/runs/44992905199) |
 | Composición aislada | `python3 -B main.py --self-check` aprobado con base temporal |
 | Arquitectura | Pruebas AST para imports prohibidos en dominio, casos de uso y controladores; límites MVC heredados |
 | Extensibilidad | Cuarta estrategia/cabina, asientos B01/B02, reserva y reapertura de base aprobadas |
@@ -50,7 +51,7 @@ No se necesitan servicios externos. Los tests abren sockets solo en loopback y c
 
 ## Límites de la evidencia
 
-- La configuración CI de GitHub está incluida; su presencia no significa que ya se haya ejecutado en GitHub.
+- La primera ejecución de GitHub Actions aprobó ambos trabajos y señaló una advertencia por las versiones de sus acciones. Se actualizaron a v7; los resultados posteriores se consultan en [Actions](https://github.com/ingCarlosBallesteros/proyecto-final-aerolineas/actions).
 - Una ejecución satisfactoria no garantiza ausencia de todos los defectos ni una nota académica.
 - No se ejecutaron pruebas de carga masiva, un servidor SMTP real, pasarelas de pago ni APIs comerciales.
 - La revisión manual del estudiante y la defensa oral permanecen fuera de esta verificación técnica asistida.

@@ -76,11 +76,16 @@ Durante la primera ejecución, el entorno restringido rechazó el bind local. El
 
 **Cambio:** las pruebas registran `addCleanup` inmediatamente después de crear la carpeta y la aplicación. El rechazo de un puerto ya no deja ese trabajador sin cierre. Se repitió la ejecución con permiso de red local y pasaron las pruebas HTTP.
 
+### A-07 · Advertencia de compatibilidad en CI
+
+La primera ejecución remota pasó en Python 3.10 y 3.13, pero GitHub informó que `actions/checkout@v4` y `actions/setup-python@v5` apuntaban a un runtime Node obsoleto. Se contrastó con la documentación oficial de [checkout](https://github.com/actions/checkout/blob/main/CHANGELOG.md) y [setup-python](https://github.com/actions/setup-python/blob/main/README.md) y se actualizaron ambas acciones a v7. Esto modifica la herramienta de verificación, no las dependencias de ejecución de Aero.
+
 ## Comprobaciones realizadas
 
 - Línea base: 47 pruebas aprobadas antes de la evolución.
 - Versión cliente-servidor: 56 pruebas aprobadas, incluidas HTTP real, concurrencia y extensión de cabinas.
 - Interfaz verificada en navegador: vuelo → reserva → pago registrado → confirmación → check-in → abordaje → comprobante → avisos y trazas.
+- GitHub: repositorio privado publicado conservando los commits; primera matriz de CI remota aprobada en las dos versiones de Python configuradas.
 - No se enviaron correos reales. Los tests de SMTP usan dobles controlados.
 - Los hallazgos pendientes de escala, autenticación y entrega durable de eventos se explican en `ARQUITECTURA.md`, sin presentarlos como funcionalidades implementadas.
 
