@@ -2,9 +2,11 @@
 
 El repositorio Git local está organizado y conserva el código base del ejercicio 6 y la evolución al proyecto final. La primera revisión es `6831ef5`. Los commits locales del asistente se atribuyen a Codex, no a una intervención manual del estudiante.
 
-**Publicación en GitHub: pendiente de iniciar sesión en el navegador.** La cuenta conectada permite consultar y modificar repositorios, pero la herramienta disponible no permite crear uno nuevo. Se dejó preparada la página de creación de GitHub en Chrome. No se creó un repositorio vacío ni se compartieron datos personales.
+**Repositorio de entrega:** [ingCarlosBallesteros/proyecto-final-aerolineas](https://github.com/ingCarlosBallesteros/proyecto-final-aerolineas).
 
-Nombre propuesto: `proyecto-final-aerolineas`, inicialmente privado. Una vez creado se puede subir este repositorio conservando su historia. El docente necesitará acceso explícito al repositorio que se entregue; no se han añadido colaboradores automáticamente.
+El repositorio se creó **privado**, después de que el usuario iniciara sesión en GitHub. La publicación utiliza Git para conservar los commits locales, sus autores y la comparación con el ejercicio original. Se incluyen código, pruebas, documentación, diagramas y capturas de datos ficticios; no se suben bases de datos de operación ni credenciales.
+
+El docente necesitará acceso explícito al repositorio que se entregue; no se han añadido colaboradores automáticamente. La privacidad no impide trabajar en la entrega, pero el enlace por sí solo no concede acceso.
 
 ## Historial incluido
 
@@ -14,13 +16,13 @@ La carpeta de trabajo conserva `.git`. El paquete ZIP incluye `historial.git.bun
 git clone historial.git.bundle Aero-con-historial
 ```
 
-Después de crear un repositorio vacío en GitHub, desde la copia con historial:
+Para conectar una copia recuperada al repositorio de entrega:
 
 ```sh
-git remote add origin https://github.com/USUARIO/proyecto-final-aerolineas.git
+git remote add origin https://github.com/ingCarlosBallesteros/proyecto-final-aerolineas.git
 git push -u origin main
 ```
 
-Sustituye `USUARIO` por la cuenta destinataria y utiliza la autenticación habitual de GitHub; no pegues tokens en documentos ni en el código. Si el remoto ya tiene commits, revisa e integra su historial antes de subir: no uses un push forzado para sobrescribir trabajo existente.
+Utiliza la autenticación habitual de GitHub; no pegues tokens en documentos ni en el código. Si la copia ya tiene remoto `origin`, no lo vuelvas a añadir. Antes de subir cambios nuevos, revisa e integra el historial remoto: no uses un push forzado para sobrescribir trabajo existente.
 
-`PUBLICACION.md` deberá actualizarse con la URL y la comprobación de archivos cuando la publicación se complete. Hasta entonces, la parte de GitHub del criterio 5 permanece pendiente.
+La configuración de pruebas de GitHub Actions está en `.github/workflows/tests.yml`. Los resultados locales se encuentran en `evidence/tests.txt`; la ejecución remota se consulta en la pestaña Actions y no se sustituye por la evidencia local.

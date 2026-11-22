@@ -18,7 +18,7 @@ Fuente: `ProyectoFinalRubrica.pdf`, páginas 1 y 2, Proyecto Final 1, IS294, Arq
 | Auditoría crítica de IA · **20** | Bitácora detallada de prompts | `AUDITORIA_IA.md`: solicitudes reales, alcance del registro y hallazgos | Preparado con evidencia disponible; estudiante debe completar sus interacciones posteriores |
 |  | Identificar errores o malas prácticas | Cabinas fijadas, dependencia concreta del controlador, lectura fragmentada, contrato de trazas incompleto | Verificado en revisión asistida e historial Git |
 |  | Demostrar refactorización **manual** y criterio propio | `REVISION_ESTUDIANTE.md` y comparación de commits | **Pendiente del estudiante**; no se atribuye trabajo de IA como manual |
-| UML y defensa · **15** | Repositorio organizado en GitHub | Carpetas, README, pruebas, documentación, CI y Git local; URL en `PUBLICACION.md` cuando se publique | Consultar `PUBLICACION.md` |
+| UML y defensa · **15** | Repositorio organizado en GitHub | Carpetas, README, pruebas, documentación, CI e historial; URL privada en `PUBLICACION.md` | Publicado; acceso del docente por gestionar |
 |  | UML fiel a arquitectura y patrones | SVG y fuentes DOT editables; diagramas de dominio, aplicación/puertos, componentes, estados y secuencia | Preparado y contrastado con clases reales |
 |  | Explicar decisiones con solvencia | `DEFENSA.md`, recorrido de demostración y preguntas técnicas | **Pendiente de sustentación personal** |
 
