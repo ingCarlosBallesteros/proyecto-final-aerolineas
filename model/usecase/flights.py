@@ -17,13 +17,15 @@ class FlightService:
         origin, destination = text(origin, 'Origen', 60), text(destination, 'Destino', 60)
         if origin.casefold() == destination.casefold():
             raise DomainError('Origen y destino deben ser distintos.')
-        if not isinstance(seat_counts, dict) or any(key not in ('economy', 'premium', 'first') for key in seat_counts):
+        cabins = self._catalog.cabins()
+        keys = {cabin['key'] for cabin in cabins}
+        if not isinstance(seat_counts, dict) or not set(seat_counts).issubset(keys):
             raise DomainError('La capacidad debe especificar cabinas conocidas.')
-        counts = {key: seat_counts.get(key, 0) for key in ('economy', 'premium', 'first')}
+        counts = {key: seat_counts.get(key, 0) for key in keys}
         if any(type(n) is not int or n < 0 or n > 60 for n in counts.values()) or not 1 <= sum(counts.values()) <= 120:
             raise DomainError('Usa de 0 a 60 asientos por cabina y de 1 a 120 en total.')
         flight = Flight(uuid4().hex, code, origin, destination, future(departure, now), money(base_price, positive=True))
-        prefixes = {'economy': 'E', 'premium': 'P', 'first': 'F'}
+        prefixes = {cabin['key']: cabin['seat_prefix'] for cabin in cabins}
         seats = [{'label': f'{prefixes[cabin]}{n:02}', 'cabin': cabin}
                  for cabin, count in counts.items() for n in range(1, count + 1)]
         with self._uow.transaction() as repo:
@@ -59,7 +61,7 @@ class FlightService:
         return result
 
     def quote(self, flight_id, cabin, extras):
-        with self._uow.transaction() as repo:
+        with self._uow.read() as repo:
             flight = repo.get_flight(flight_id)
             result = self._catalog.quote(flight, cabin, extras, self._clock())
         self._events.add('Strategy', 'quote', f'Vuelo {flight_id}: {type(self._catalog.strategy(cabin)).__name__} calculó una cotización.')

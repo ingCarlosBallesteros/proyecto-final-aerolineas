@@ -30,7 +30,7 @@ class Application:
             self._closed = True
 
 
-def build_application(data_dir, *, enable_email=False, clock=None):
+def build_application(data_dir, *, enable_email=False, clock=None, catalog=None):
     clock = clock or (lambda: datetime.now(LOCAL_TZ))
     email_notifier = EmailNotifier.from_environment() if enable_email else None
     directory = Path(data_dir).expanduser().resolve()
@@ -40,7 +40,7 @@ def build_application(data_dir, *, enable_email=False, clock=None):
     publisher.subscribe(AppNotifier(store))
     if email_notifier:
         publisher.subscribe(email_notifier)
-    catalog = PricingCatalog()
+    catalog = catalog or PricingCatalog()
     queries = QueryService(store)
     facade = ReservationFacade(FlightService(store, catalog, publisher, events, clock),
                                ReservationService(store, catalog, publisher, events, clock),

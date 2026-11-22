@@ -1,13 +1,16 @@
 """Punto de entrada fino: delega reglas a casos de uso especializados."""
+from model.ports import NotificationStore, ReceiptExporter
 
 
 class ReservationFacade:
-    def __init__(self, flights, reservations, payments, queries, catalog, notification_store, exporter, events):
+    def __init__(self, flights, reservations, payments, queries, catalog, notification_store: NotificationStore, exporter: ReceiptExporter, events):
         self._flights, self._reservations, self._payments = flights, reservations, payments
         self._queries, self._catalog, self._notifications = queries, catalog, notification_store
         self._exporter, self._events = exporter, events
 
     def summary(self): return self._queries.summary()
+    def snapshot(self):
+        return self._queries.snapshot() | {'notifications': self.notifications()}
     def cabins(self): return self._catalog.cabins()
     def extras(self): return self._catalog.extras()
     def create_flight(self, code, origin, destination, departure, base_price, seat_counts):
@@ -31,6 +34,9 @@ class ReservationFacade:
     def board(self, reservation_id): return self._reservations.board(reservation_id)
     def notifications(self): return self._notifications.notifications()
     def mark_notifications_read(self): return self._notifications.mark_notifications_read()
+    def render_reservation(self, reservation_id):
+        return self._exporter.render(self._queries.get_reservation(reservation_id))
+
     def export_reservation(self, reservation_id, path):
         result = self._exporter.export(self._queries.get_reservation(reservation_id), path)
         self._events.add('Repository', 'export', f'Reserva {reservation_id}: comprobante local HTML exportado.')

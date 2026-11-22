@@ -23,25 +23,37 @@ class QueryService:
             'refund_due': formatted(reservation.refund_due), 'actions': reservation.actions()}
 
     def list_flights(self):
-        with self._uow.transaction() as repo:
+        with self._uow.read() as repo:
             return [self.describe_flight(repo, f) for f in repo.list_flights()]
 
     def list_seats(self, flight_id):
-        with self._uow.transaction() as repo:
+        with self._uow.read() as repo:
             return repo.list_seats(flight_id)
 
     def get_reservation(self, reservation_id):
-        with self._uow.transaction() as repo:
+        with self._uow.read() as repo:
             return self.describe(repo, repo.get_reservation(reservation_id))
 
     def list_reservations(self):
-        with self._uow.transaction() as repo:
+        with self._uow.read() as repo:
             return [self.describe(repo, r) for r in repo.list_reservations()]
 
     def summary(self):
-        with self._uow.transaction() as repo:
-            items = repo.list_reservations()
-            return {'flights': len(repo.list_flights()), 'reservations': len(items),
+        with self._uow.read() as repo:
+            return self.summarize(repo.list_flights(), repo.list_reservations())
+
+    def snapshot(self):
+        """Todos los datos operativos pertenecen a la misma transacción de lectura."""
+        with self._uow.read() as repo:
+            flights = repo.list_flights()
+            reservations = repo.list_reservations()
+            return {'summary': self.summarize(flights, reservations),
+                    'flights': [self.describe_flight(repo, flight) for flight in flights],
+                    'reservations': [self.describe(repo, reservation) for reservation in reservations]}
+
+    @staticmethod
+    def summarize(flights, items):
+        return {'flights': len(flights), 'reservations': len(items),
                     'active': sum(r.state.active for r in items),
                     'confirmed': sum(r.state.is_confirmed for r in items),
                     'pending': sum(r.state.is_pending for r in items),

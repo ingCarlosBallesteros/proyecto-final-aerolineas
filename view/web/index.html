@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f36">
+  <title>Aero · Operaciones</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Aero inicio"><span class="brand-mark">a</span><span>aero<span class="brand-dot">.</span></span></a>
+    <p class="side-label">CENTRO DE OPERACIONES</p>
+    <nav aria-label="Navegación principal">
+      <button data-nav="dashboard" class="nav active"><span>◈</span>Vista general</button>
+      <button data-nav="flights" class="nav"><span>↗</span>Vuelos</button>
+      <button data-nav="reservations" class="nav"><span>▤</span>Reservas</button>
+      <button data-nav="activity" class="nav"><span>◎</span>Actividad <span id="unread" class="count">0</span></button>
+    </nav>
+    <div class="side-footer"><span class="status-dot"></span><span id="connection">Conectando al servidor</span><small>Gestión académica de aerolíneas<br>Moneda COP · Hora de Colombia</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div><span class="eyebrow">AEROLÍNEAS / OPERACIÓN</span><p id="today"></p></div><button class="button primary" data-action="new-reservation">＋ Nueva reserva</button></header>
+    <main id="main" tabindex="-1"><div class="loading">Cargando la operación…</div></main>
+    <footer class="page-footer">Aero · Plataforma académica de gestión de reservas</footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

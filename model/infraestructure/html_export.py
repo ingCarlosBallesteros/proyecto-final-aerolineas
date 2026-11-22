@@ -6,10 +6,7 @@ import tempfile
 
 
 class HTMLReservationExporter:
-    def export(self, reservation, path):
-        target = Path(path).expanduser().resolve()
-        if target.suffix.lower() != '.html':
-            target = target.with_suffix('.html')
+    def render(self, reservation):
         e = lambda value: escape(str(value), quote=True)
         pairs = [('Pasajero', reservation['passenger_name']), ('Correo', reservation['passenger_email']),
                  ('Agente', reservation['agent_email'] or '—'), ('Vuelo', reservation['flight_code']),
@@ -33,6 +30,13 @@ body{{font:16px system-ui,sans-serif;color:#182b3c;background:#edf2f5;margin:0}}
 <table>{rows}</table><h2>Desglose de tarifa</h2>
 <p>Base {e(quote['base_price'])} COP × cabina {e(quote['cabin_multiplier'])} × temporada {e(quote['season_multiplier'])} × anticipación {e(quote['advance_multiplier'])}. Anticipación original: {e(quote['advance_days'])} días.</p>
 <table>{lines}</table><h2>Pagos y reembolsos</h2><table><thead><tr><th>Fecha</th><th>Tipo</th><th>COP</th><th>Referencia externa</th></tr></thead><tbody>{payments}</tbody></table><h2>Historial</h2><ol>{history}</ol></main></html>'''
+        return content
+
+    def export(self, reservation, path):
+        target = Path(path).expanduser().resolve()
+        if target.suffix.lower() != '.html':
+            target = target.with_suffix('.html')
+        content = self.render(reservation)
         # El reemplazo evita dejar un comprobante parcial si se interrumpe la escritura.
         descriptor, temporary = tempfile.mkstemp(prefix='.reserva-', suffix='.tmp', dir=target.parent)
         try:

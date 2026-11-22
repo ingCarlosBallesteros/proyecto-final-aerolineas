@@ -50,9 +50,19 @@ class SQLiteStore:
 
     @contextmanager
     def transaction(self):
+        with self._scope('BEGIN IMMEDIATE') as repository:
+            yield repository
+
+    @contextmanager
+    def read(self):
+        with self._scope('BEGIN') as repository:
+            yield repository
+
+    @contextmanager
+    def _scope(self, begin):
         with self._lock:
             try:
-                self._connection.execute('BEGIN IMMEDIATE')
+                self._connection.execute(begin)
                 yield self
                 self._connection.execute('COMMIT')
             except Exception as error:
@@ -94,7 +104,7 @@ class SQLiteStore:
         with self._lock:
             rows = self._connection.execute('''SELECT s.label,s.cabin,a.reservation_id FROM seats s
                 LEFT JOIN allocations a ON a.flight_id=s.flight_id AND a.seat=s.label
-                WHERE s.flight_id=? ORDER BY CASE s.cabin WHEN 'first' THEN 0 WHEN 'premium' THEN 1 ELSE 2 END,s.label''',
+                WHERE s.flight_id=? ORDER BY s.cabin,s.label''',
                 (flight_id,)).fetchall()
         return [{'label': r['label'], 'cabin': r['cabin'], 'available': r['reservation_id'] is None,
                  'reservation_id': r['reservation_id']} for r in rows]

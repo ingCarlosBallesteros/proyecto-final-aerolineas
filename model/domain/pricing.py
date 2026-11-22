@@ -10,6 +10,7 @@ class PricingStrategy(ABC):
     name: str
     multiplier: Decimal
     rank: int
+    seat_prefix: str
 
     @abstractmethod
     def fare(self, base, season, advance):
@@ -18,6 +19,7 @@ class PricingStrategy(ABC):
 
 class EconomyPricing(PricingStrategy):
     key, name, multiplier, rank = 'economy', 'Económica', Decimal('1'), 0
+    seat_prefix = 'E'
 
     def fare(self, base, season, advance):
         return (base * self.multiplier * season * advance).quantize(CENT, rounding=ROUND_HALF_UP)
@@ -25,6 +27,7 @@ class EconomyPricing(PricingStrategy):
 
 class PremiumPricing(PricingStrategy):
     key, name, multiplier, rank = 'premium', 'Premium', Decimal('1.6'), 1
+    seat_prefix = 'P'
 
     def fare(self, base, season, advance):
         return (base * self.multiplier * season * advance).quantize(CENT, rounding=ROUND_HALF_UP)
@@ -32,6 +35,7 @@ class PremiumPricing(PricingStrategy):
 
 class FirstClassPricing(PricingStrategy):
     key, name, multiplier, rank = 'first', 'Primera clase', Decimal('2.5'), 2
+    seat_prefix = 'F'
 
     def fare(self, base, season, advance):
         return (base * self.multiplier * season * advance).quantize(CENT, rounding=ROUND_HALF_UP)
@@ -57,6 +61,11 @@ class PricingCatalog:
             raise DomainError('La estrategia necesita un nombre.')
         if type(strategy.rank) is not int or strategy.rank < 0:
             raise DomainError('El rango de cabina debe ser un entero no negativo.')
+        if not re.fullmatch(r'[A-Z]{1,3}', getattr(strategy, 'seat_prefix', '')):
+            raise DomainError('La estrategia necesita un prefijo de asiento de 1 a 3 letras.')
+        others = [item for key, item in self._strategies.items() if key != strategy.key]
+        if any(item.seat_prefix == strategy.seat_prefix or item.rank == strategy.rank for item in others):
+            raise DomainError('Cada cabina requiere un prefijo y un rango únicos.')
         if not isinstance(strategy.multiplier, Decimal) or not strategy.multiplier.is_finite() or strategy.multiplier <= 0:
             raise DomainError('El multiplicador debe ser un Decimal positivo finito.')
         if strategy.key in self._strategies and not replace:
@@ -70,8 +79,9 @@ class PricingCatalog:
             raise DomainError('Cabina desconocida.') from error
 
     def cabins(self):
-        return [{'key': s.key, 'name': s.name, 'multiplier': str(s.multiplier), 'rank': s.rank}
-                for s in self._strategies.values()]
+        return [{'key': s.key, 'name': s.name, 'multiplier': str(s.multiplier), 'rank': s.rank,
+                 'seat_prefix': s.seat_prefix}
+                for s in sorted(self._strategies.values(), key=lambda item: item.rank)]
 
     def extras(self):
         return [{'key': k, 'name': v[0], 'price': formatted(v[1])} for k, v in self._extras.items()]

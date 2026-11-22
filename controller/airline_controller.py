@@ -1,7 +1,7 @@
 """Controlador MVC independiente de Tk: entrada, acciones y proyecciones para la vista."""
 from copy import deepcopy
 from decimal import Decimal
-from model.infraestructure.bootstrap import Application
+from controller.ports import ApplicationPort
 
 
 class AirlineController:
@@ -11,7 +11,7 @@ class AirlineController:
     después de cada cambio. Las invariantes de negocio siguen en el modelo.
     """
 
-    def __init__(self, application: Application):
+    def __init__(self, application: ApplicationPort):
         self._application = application
         self._model = application.facade
         self._render = None
@@ -30,8 +30,7 @@ class AirlineController:
         return self._model.extras()
 
     def snapshot(self):
-        return {'summary': self._model.summary(), 'flights': self._model.list_flights(),
-                'reservations': self._model.list_reservations(), 'notifications': self._model.notifications()}
+        return self._model.snapshot()
 
     def refresh(self):
         data = self.snapshot()
@@ -56,7 +55,8 @@ class AirlineController:
     def create_flight(self, values):
         """El formulario entrega texto; la conversión pertenece al controlador."""
         seats = {}
-        for key in ('economy', 'premium', 'first'):
+        for cabin in self.cabins():
+            key = cabin['key']
             raw = str(values.get(key, '')).strip()
             if not raw.isdecimal():
                 raise ValueError('La cantidad de asientos debe ser un número entero no negativo.')

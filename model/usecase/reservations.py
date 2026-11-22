@@ -28,7 +28,7 @@ class ReservationService:
         return result
 
     def quote_upgrade(self, reservation_id, cabin):
-        with self._uow.transaction() as repo:
+        with self._uow.read() as repo:
             reservation = repo.get_reservation(reservation_id)
             future(repo.get_flight(reservation.flight_id).departure, self._clock())
             reservation.modify()
