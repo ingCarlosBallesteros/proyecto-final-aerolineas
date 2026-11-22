@@ -99,3 +99,9 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 La copia ZIP incluye un bundle del historial local para recuperar los commits si se necesita. La aceptación final de estas decisiones y una intervención manual verificable corresponden al estudiante.
+
+## Despliegue solicitado en flycol.online
+
+El usuario solicitó publicar el proyecto funcional en su VPS Hostinger. Se añadió `--public-origin`: la validación anterior reconstruía un origen HTTP con Host y rechazaba los POST de un navegador conectado por HTTPS a Nginx. La configuración canónica explícita permite ese origen y conserva el rechazo de orígenes externos, sin confiar en cabeceras X-Forwarded enviadas por clientes. Dos pruebas nuevas cubren aceptación, rechazo y configuración inválida. Total: 58 pruebas aprobadas localmente y en Ubuntu/Python 3.12 del VPS.
+
+Se incorporaron configuraciones reproducibles en `deploy/`: Nginx con TLS y autenticación de operador, servicio systemd sin root, respaldos SQLite consistentes y renovación TLS. Los datos permanecen fuera del directorio de código. El dominio, las credenciales de operador y la base publicada no se incluyen en el código; solo se documentan las rutas de operación. La contraseña se entrega en un archivo privado separado del repositorio.

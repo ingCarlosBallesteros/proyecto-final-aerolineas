@@ -206,6 +206,22 @@ class HTTPAcceptanceTests(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertTrue(content)
 
+    def test_https_proxy_origin_accepts_own_site_and_rejects_cross_site(self):
+        self.server.public_origin = 'https://flycol.online'
+        status, result = self.request('POST', '/api/commands/mark_notifications_read', {},
+                                      {'Origin': 'https://flycol.online'})
+        self.assertEqual(status, 200, result)
+        for origin in ('http://flycol.online', 'https://otro.example'):
+            with self.subTest(origin=origin):
+                self.assertEqual(self.request('POST', '/api/commands/mark_notifications_read', {},
+                                               {'Origin': origin, 'X-Forwarded-Proto': 'https'})[0], 403)
+
+    def test_invalid_public_origin_is_rejected_before_binding(self):
+        for origin in ('https://flycol.online/', 'https://user:secret@flycol.online',
+                       'https://flycol.online?x=1', 'file:///tmp/test', 'flycol.online'):
+            with self.subTest(origin=origin), self.assertRaises(ValueError):
+                AirlineHTTPServer(('127.0.0.1', 0), ApiController(self.app), public_origin=origin)
+
 
 if __name__ == '__main__':
     unittest.main()

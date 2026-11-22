@@ -27,7 +27,7 @@ Para respaldar datos, detén el servidor y copia la carpeta `runtime` completa. 
 6. **Cambios:** asiento y cabina pueden cambiarse mientras la reserva esté pendiente; la mejora exige una categoría superior y un asiento libre. Se conservan los factores de cotización originales.
 7. **Cancelación:** disponible en pendiente o confirmada, antes de la salida. Libera el asiento. Si hubo pagos, aparece un importe por reembolsar; registra el comprobante externo del reembolso para saldarlo.
 8. **Reprogramación:** cambia a otra fecha futura un vuelo que no haya salido ni tenga pasajeros abordados. Conserva el precio de reservas existentes y notifica a los involucrados.
-9. **Actividad:** consulta avisos y procesos del servidor; puedes marcar avisos como leídos. Los destinatarios son pasajeros y, cuando se especifica, agentes. La bandeja es compartida por el operador local, no una bandeja autenticada por pasajero.
+9. **Actividad:** consulta avisos y procesos del servidor; puedes marcar avisos como leídos. Los destinatarios son pasajeros y, cuando se especifica, agentes. La bandeja es compartida por el operador, no una bandeja autenticada por pasajero.
 10. **Comprobante:** descarga HTML con los datos, estado y movimientos de la reserva; puede abrirse o imprimirse desde el navegador.
 
 ## Reglas tarifarias
@@ -95,3 +95,7 @@ La entrega se verificó con notificaciones locales reales y pruebas de SMTP con 
 - **No aparece Confirmar:** comprueba el saldo y el estado pendiente.
 - **No aparecen avisos inmediatamente:** espera la actualización periódica o vuelve a Actividad.
 - **Error al abrir el lanzador en macOS:** desde una terminal en la carpeta ejecuta `zsh 'Iniciar Aero.command'`; Python debe estar instalado.
+
+## Uso publicado en Flycol
+
+Abre https://flycol.online e inicia sesión con las credenciales de operador entregadas por separado. El navegador consume la misma API mediante HTTPS. Nginx protege también las consultas y descargas; la cabecera `X-Airline-Client` sigue siendo validación de transporte, no la contraseña. La configuración y mantenimiento están en [DESPLIEGUE.md](DESPLIEGUE.md).

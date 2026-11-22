@@ -23,7 +23,14 @@ class AirlineHTTPServer(ThreadingHTTPServer):
     daemon_threads = False
     block_on_close = True
 
-    def __init__(self, address, controller, max_clients=32):
+    def __init__(self, address, controller, max_clients=32, public_origin=None):
+        if public_origin is not None:
+            origin = urlsplit(public_origin)
+            if (origin.scheme not in ('http', 'https') or not origin.hostname
+                    or origin.username or origin.password or origin.path
+                    or origin.query or origin.fragment):
+                raise ValueError('public_origin debe ser un origen HTTP(S), sin ruta ni credenciales.')
+        self.public_origin = public_origin
         self.controller = controller
         self.slots = BoundedSemaphore(max_clients)
         super().__init__(address, AirlineRequestHandler)
@@ -111,7 +118,9 @@ class AirlineRequestHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         # Un formulario de otro sitio no puede ejecutar comandos en el servidor local.
         origin = self.headers.get('Origin')
-        allowed_origin = 'http://' + self.headers.get('Host', '')
+        # El origen público se configura explícitamente detrás de Nginx/TLS;
+        # no se confía en cabeceras X-Forwarded-* aportadas por un cliente.
+        allowed_origin = self.server.public_origin or 'http://' + self.headers.get('Host', '')
         if self.headers.get('X-Airline-Client') != '1' or (origin and origin != allowed_origin):
             return self.failure(403, 'Origen de solicitud no autorizado.')
         if self.headers.get('Content-Type', '').split(';')[0] != 'application/json':

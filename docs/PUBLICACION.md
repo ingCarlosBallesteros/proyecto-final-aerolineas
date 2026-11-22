@@ -26,3 +26,7 @@ git push -u origin main
 Utiliza la autenticación habitual de GitHub; no pegues tokens en documentos ni en el código. Si la copia ya tiene remoto `origin`, no lo vuelvas a añadir. Antes de subir cambios nuevos, revisa e integra el historial remoto: no uses un push forzado para sobrescribir trabajo existente.
 
 La configuración de pruebas de GitHub Actions está en `.github/workflows/tests.yml`. Los resultados locales se encuentran en `evidence/tests.txt`; la ejecución remota se consulta en la pestaña Actions y no se sustituye por la evidencia local.
+
+## Aplicación desplegada
+
+La aplicación está publicada en **https://flycol.online**, con acceso protegido para el operador. [DESPLIEGUE.md](DESPLIEGUE.md) explica la instalación en Hostinger, las rutas de datos, los respaldos y las actualizaciones. La base empieza vacía; la entrega no expone bases de prueba o datos personales a Internet.

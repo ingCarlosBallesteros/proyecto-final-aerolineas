@@ -7,7 +7,7 @@ Fecha: 22 de noviembre de 2026. Entorno local: macOS, Python 3.13.2. Pruebas rea
 | Comprobación | Resultado y alcance |
 |---|---|
 | Línea base del ejercicio 6 | 47 pruebas aprobadas antes de adaptar la aplicación |
-| Suite final | 56 pruebas aprobadas; salida reproducible en `evidence/tests.txt` |
+| Suite final | 58 pruebas aprobadas; salida reproducible en `evidence/tests.txt` |
 | GitHub Actions | Primera ejecución remota aprobada en Ubuntu con Python 3.10 y 3.13; [ejecución 44992905199](https://github.com/ingCarlosBallesteros/proyecto-final-aerolineas/actions/runs/44992905199) |
 | Composición aislada | `python3 -B main.py --self-check` aprobado con base temporal |
 | Arquitectura | Pruebas AST para imports prohibidos en dominio, casos de uso y controladores; límites MVC heredados |
@@ -47,7 +47,7 @@ python3 -B main.py --self-check
 python3 -B -m unittest discover -s tests -v
 ```
 
-No se necesitan servicios externos. Los tests abren sockets solo en loopback y crean bases temporales. El test gráfico histórico `tests/gui_smoke.py` es opcional y requiere Tkinter/pantalla; no forma parte del conteo de 56 pruebas automáticas.
+No se necesitan servicios externos. Los tests abren sockets solo en loopback y crean bases temporales. El test gráfico histórico `tests/gui_smoke.py` es opcional y requiere Tkinter/pantalla; no forma parte del conteo de 58 pruebas automáticas.
 
 ## Límites de la evidencia
 
@@ -55,3 +55,18 @@ No se necesitan servicios externos. Los tests abren sockets solo en loopback y c
 - Una ejecución satisfactoria no garantiza ausencia de todos los defectos ni una nota académica.
 - No se ejecutaron pruebas de carga masiva, un servidor SMTP real, pasarelas de pago ni APIs comerciales.
 - La revisión manual del estudiante y la defensa oral permanecen fuera de esta verificación técnica asistida.
+
+## Publicación en Flycol · 22 de noviembre de 2026
+
+- VPS Hostinger, Ubuntu 24.04 y Python 3.12.3: las 58 pruebas aprobaron con bases temporales; [salida](../evidence/tests-vps.txt).
+- DNS verificado con resolutores públicos: `flycol.online` apunta a `72.61.11.101`.
+- Certificado válido para `flycol.online` y `www.flycol.online`, emitido por Let's Encrypt, vencimiento 20 de febrero de 2027. Renovación automática habilitada.
+- HTTPS autenticado: interfaz, recursos JavaScript, salud, catálogo y estado responden 200. Sin autenticación, la interfaz y la API responden 401.
+- HTTP y `www` redirigen al dominio HTTPS principal.
+- Comando con origen permitido: 200; campos inválidos: 422; origen externo: 403. Rutas al código y a la base no se sirven: 404.
+- Navegador real: inicio de sesión, conexión al servidor, formulario de vuelo y navegación a reservas comprobados. Sin errores ni advertencias de JavaScript observados. [Captura](../evidence/flycol-publicado.jpg).
+- Servicio reiniciado y comprobado de nuevo: escucha únicamente en `127.0.0.1:8766`; base persistente fuera de la carpeta de código. Servicios existentes del VPS siguen activos.
+- Respaldo SQLite creado y restaurado en una carpeta temporal: `PRAGMA integrity_check` correcto y tablas recuperadas. Temporizador diario habilitado.
+- La base pública contiene cero vuelos y cero reservas; los flujos completos se probaron con datos aislados, sin dejar pasajeros o pagos ficticios en el sitio.
+
+La comprobación pública verifica el despliegue y el transporte; no equivale a una prueba de carga ni a una auditoría de seguridad independiente. Los límites funcionales de pagos externos y SMTP descritos arriba siguen vigentes.

@@ -1,0 +1,31 @@
+[Unit]
+Description=Flycol - Reservas de aerolineas
+After=network.target
+
+[Service]
+Type=simple
+User=flycol
+Group=flycol
+WorkingDirectory=/var/www/flycol/current
+ExecStart=/usr/bin/python3 -B main.py --host 127.0.0.1 --port 8766 --data-dir /var/lib/flycol --public-origin https://flycol.online
+Environment=PYTHONUNBUFFERED=1
+Environment=TZ=America/Bogota
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/flycol
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+MemoryMax=512M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

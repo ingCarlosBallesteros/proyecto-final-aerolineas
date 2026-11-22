@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--data-dir', type=Path, default=Path(__file__).resolve().parent / 'runtime')
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8766)
+    parser.add_argument('--public-origin', help='Origen HTTPS canónico al publicar detrás de un proxy, sin barra final.')
     parser.add_argument('--open', action='store_true', help='Abrir la interfaz web en el navegador.')
     parser.add_argument('--email', action='store_true', help='Activar SMTP con variables AIRLINE_SMTP_*.')
     parser.add_argument('--self-check', action='store_true', help='Verificar instalación con una base temporal.')
@@ -37,7 +38,7 @@ def main():
     application = build_application(args.data_dir, enable_email=args.email)
     server = None
     try:
-        server = AirlineHTTPServer((args.host, args.port), ApiController(application))
+        server = AirlineHTTPServer((args.host, args.port), ApiController(application), public_origin=args.public_origin)
         host = '127.0.0.1' if args.host == '0.0.0.0' else args.host
         url = f'http://{host}:{server.server_port}'
         def stop(signum, frame):
@@ -49,7 +50,7 @@ def main():
         if args.open:
             Timer(0.4, lambda: webbrowser.open(url)).start()
         server.serve_forever(poll_interval=0.2)
-    except OSError as error:
+    except (OSError, ValueError) as error:
         parser.exit(1, f'No se pudo iniciar el servidor: {error}. Prueba otro --port.\n')
     finally:
         if server:

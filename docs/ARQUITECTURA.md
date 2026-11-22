@@ -70,7 +70,7 @@ El navegador consulta cada cuatro segundos cuando no hay un formulario abierto, 
 - Un monolito de interfaz y SQL mezclados facilitaría el inicio, pero dificultaría sustituir interfaces y probar reglas.
 - Microservicios añadirían despliegue, red y coordinación de transacciones sin una necesidad del alcance. Se elige un servidor modular.
 - Singleton no es necesario: la composición crea e inyecta una aplicación por servidor, sin estado global escondido. No se cuenta como patrón implementado.
-- HTTP de biblioteca estándar evita dependencias para la entrega local. No es una propuesta de servidor público de producción.
-- La aplicación inicia en `127.0.0.1`, sin usuarios ni roles. No debe exponerse en Internet tal como está. Un despliegue compartido requiere autenticación, autorización, HTTPS y operación de respaldos.
+- HTTP de biblioteca estándar evita dependencias para la entrega académica. En el VPS se mantiene en loopback, detrás de Nginx, que termina TLS, autentica al operador y limita solicitudes.
+- La aplicación inicia en `127.0.0.1`. El despliegue Flycol incorpora autenticación de operador en Nginx, HTTPS, servicio systemd y respaldos SQLite; todos los operadores autorizados comparten las mismas funciones. No implementa cuentas de pasajeros ni autorización por roles. Véase `DESPLIEGUE.md`.
 
 El alcance incluye registro académico de pagos y estados; no incluye procesamiento bancario, inventario de una aerolínea comercial ni emisión de tiquetes oficiales.

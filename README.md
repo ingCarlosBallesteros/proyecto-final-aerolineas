@@ -4,6 +4,10 @@ Sistema de gestión de reservas de aerolíneas basado en el ejercicio 6. Impleme
 
 ![Interfaz verificada con datos de prueba](evidence/interfaz.jpg)
 
+## Versión publicada
+
+Disponible en **https://flycol.online**, con HTTPS y acceso de operador protegido. Las credenciales se entregan por separado. Consulta [despliegue y operación](docs/DESPLIEGUE.md) para servicios, respaldos y actualizaciones.
+
 ## Iniciar
 
 En macOS, abre **Iniciar Aero.command**. En Windows, **Iniciar Aero.bat**. También puedes ejecutar desde esta carpeta:
@@ -27,7 +31,7 @@ La primera ejecución crea una base vacía en `runtime/reservas.sqlite3`. No pre
 - Descargar un comprobante HTML, consultar historial y buscar reservas por nombre, código, vuelo o estado.
 - Consultar notificaciones persistentes y ver las trazas de los patrones en **Actividad**.
 
-Los datos y las operaciones se guardan realmente en SQLite; el navegador llama al servidor mediante HTTP. Es una plataforma académica local de operación: registra comprobantes externos, pero no mueve dinero ni emite tiquetes comerciales. El canal de notificaciones de la aplicación funciona sin cuentas externas; SMTP es opcional y está desactivado de forma predeterminada.
+Los datos y las operaciones se guardan realmente en SQLite; el navegador llama al servidor mediante HTTP. Es una plataforma académica de operación: registra comprobantes externos, pero no mueve dinero ni emite tiquetes comerciales. El canal de notificaciones de la aplicación funciona sin cuentas externas; SMTP es opcional y está desactivado de forma predeterminada.
 
 ## Verificar
 
@@ -36,7 +40,7 @@ python3 -B main.py --self-check
 python3 -B -m unittest discover -s tests -v
 ```
 
-Las pruebas utilizan bases temporales y puertos locales efímeros. No modifican `runtime` ni envían correos. Resultado local documentado: **56 pruebas aprobadas**. Consulta [el informe de verificación](docs/VERIFICACION.md) y [la salida completa](evidence/tests.txt).
+Las pruebas utilizan bases temporales y puertos locales efímeros. No modifican `runtime` ni envían correos. Resultado local documentado: **58 pruebas aprobadas**. Consulta [el informe de verificación](docs/VERIFICACION.md) y [la salida completa](evidence/tests.txt).
 
 ## Documentación de la entrega
 
@@ -52,6 +56,7 @@ Las pruebas utilizan bases temporales y puertos locales efímeros. No modifican 
 | [Revisión manual del estudiante](docs/REVISION_ESTUDIANTE.md) | Registro pendiente de intervención personal verificable |
 | [Guía de defensa](docs/DEFENSA.md) | Explicación y decisiones que se deben sustentar |
 | [Verificación](docs/VERIFICACION.md) | Pruebas ejecutadas, comprobación visual y límites |
+| [Despliegue en Hostinger](docs/DESPLIEGUE.md) | Dominio, HTTPS, acceso, servicio y respaldos |
 | [Repositorio y publicación](docs/PUBLICACION.md) | Estado de GitHub y recuperación del historial incluido |
 
 ## Estructura

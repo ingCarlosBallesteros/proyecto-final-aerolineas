@@ -1,15 +1,5 @@
-Verificación local · Python 3.13.2 · Darwin
-
-$ /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B main.py --self-check
-
-Correcto: dominio, SQLite, Builder, Strategy, State, Observer y Facade.
-Interfaz web: view/web/index.html. Ejecuta unittest para verificar todos los flujos.
-
-
-Exit: 0
-
-$ /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B -m unittest discover -s tests -v
-
+Verificación local · Python 3.13.2 · macOS · 2026-11-22
+Comando: python3 -B -m unittest discover -s tests -v
 
 test_anticipation_boundaries_and_half_up_rounding (test_acceptance.AirlineAcceptanceTests.test_anticipation_boundaries_and_half_up_rounding) ... ok
 test_boarded_reservation_prevents_rescheduling_atomically (test_acceptance.AirlineAcceptanceTests.test_boarded_reservation_prevents_rescheduling_atomically) ... ok
@@ -64,12 +54,14 @@ test_pricing_implementations_respect_substitution_contract (test_final_project.E
 test_cancellation_refund_and_duplicate_receipt_are_atomic_over_http (test_final_project.HTTPAcceptanceTests.test_cancellation_refund_and_duplicate_receipt_are_atomic_over_http) ... ok
 test_every_web_asset_is_served_from_allowlist (test_final_project.HTTPAcceptanceTests.test_every_web_asset_is_served_from_allowlist) ... ok
 test_full_trip_through_network_and_download (test_final_project.HTTPAcceptanceTests.test_full_trip_through_network_and_download) ... ok
+test_https_proxy_origin_accepts_own_site_and_rejects_cross_site (test_final_project.HTTPAcceptanceTests.test_https_proxy_origin_accepts_own_site_and_rejects_cross_site) ... ok
 test_invalid_input_origin_and_path_do_not_change_data (test_final_project.HTTPAcceptanceTests.test_invalid_input_origin_and_path_do_not_change_data) ... ok
+test_invalid_public_origin_is_rejected_before_binding (test_final_project.HTTPAcceptanceTests.test_invalid_public_origin_is_rejected_before_binding) ... ok
 test_partial_client_does_not_block_other_requests (test_final_project.HTTPAcceptanceTests.test_partial_client_does_not_block_other_requests) ... ok
 test_two_clients_compete_for_same_seat_and_only_one_succeeds (test_final_project.HTTPAcceptanceTests.test_two_clients_compete_for_same_seat_and_only_one_succeeds) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 1.537s
+Ran 58 tests in 0.663s
 
 OK
 
