@@ -1,0 +1,36 @@
+digraph Dominio {
+ graph [label="AERO · UML de dominio / Builder, Strategy y State", labelloc=t, fontname="Arial", fontsize=22, bgcolor="#ffffff", pad=0.5, nodesep=0.45, ranksep=0.8];
+ node [shape=record, style=filled, fillcolor="#f1f5ff", color="#8c9fc8", fontname="Arial", fontsize=12, margin="0.14,0.12"];
+ edge [fontname="Arial", fontsize=10, color="#50617e", arrowsize=0.8];
+ ReservationBuilder [label="{ReservationBuilder «Builder»|_catalog\l_data\l|passenger(name, address, agent)\lflight(flight_id, cabin, seat)\lservices(extras, preferences)\lpricing(quote)\lbuild(now): Reservation\l}"];
+ PricingCatalog [label="{PricingCatalog «contexto Strategy»|_strategies: dict\l_extras: dict\l|register_strategy(strategy)\lstrategy(key): PricingStrategy\lcabins()\lquote(flight, cabin, extras, now)\lupgrade_quote(...)\lvalidate_quote(...)\l}"];
+ Reservation [label="{Reservation «contexto State»|id, code, flight_id\lpassenger_name, passenger_email\lcabin, seat, extras, preferences\lquote, payments, history\lstate: ReservationState\l|total, paid, balance, refund_due\lmodify(), pay(), confirm(), cancel()\lcheck_in(), board(), refund(), actions()\l}"];
+ Flight [label="{Flight|id, code, origin, destination\ldeparture: datetime\lbase_price: Decimal\l|to_dict()\l}"];
+ ReservationEvent [label="{ReservationEvent «inmutable»|reservation_id, code, recipients\ltitle, message, time\l}"];
+ PricingStrategy [label="{PricingStrategy «abstracta»|key, name, multiplier, rank, seat_prefix\l|fare(base, season, advance): Decimal\l}", fillcolor="#e0e9ff"];
+ EconomyPricing [label="{EconomyPricing|key = economy; rank = 0; prefijo E\l|fare(base, season, advance)\l}"];
+ PremiumPricing [label="{PremiumPricing|key = premium; rank = 1; prefijo P\l|fare(base, season, advance)\l}"];
+ FirstClassPricing [label="{FirstClassPricing|key = first; rank = 2; prefijo F\l|fare(base, season, advance)\l}"];
+ ReservationState [label="{ReservationState «base State»|key, label, active\lis_pending, is_confirmed\lis_cancelled, is_boarded\l|modify(r), pay(r), confirm(r), cancel(r)\lcheck_in(r), board(r), refund(r), actions(r)\l}", fillcolor="#e0e9ff"];
+ Pending [label="{Pending|modify(r), pay(r)\lconfirm(r), cancel(r), actions(r)\l}"];
+ Confirmed [label="{Confirmed|cancel(r), check_in(r), actions(r)\l}"];
+ CheckedIn [label="{CheckedIn|board(r), actions(r)\l}"];
+ Boarded [label="{Boarded|Sin transiciones habilitadas\l}"];
+ Cancelled [label="{Cancelled|refund(r), actions(r)\l}"];
+ ReservationBuilder -> Reservation [label="crea", style=dashed];
+ ReservationBuilder -> PricingCatalog [label="valida cotización"];
+ PricingCatalog -> PricingStrategy [label="1..* estrategias", arrowtail=odiamond, dir=both, arrowhead=none];
+ PricingCatalog -> Flight [label="cotiza", style=dashed];
+ EconomyPricing -> PricingStrategy [arrowhead=empty];
+ PremiumPricing -> PricingStrategy [arrowhead=empty];
+ FirstClassPricing -> PricingStrategy [arrowhead=empty];
+ Reservation -> Flight [label="0..* reservas / 1 vuelo\npor flight_id", arrowhead=vee];
+ Reservation -> ReservationState [label="1 estado", arrowtail=diamond, dir=both, arrowhead=none];
+ Pending -> ReservationState [arrowhead=empty];
+ Confirmed -> ReservationState [arrowhead=empty];
+ CheckedIn -> ReservationState [arrowhead=empty];
+ Boarded -> ReservationState [arrowhead=empty];
+ Cancelled -> ReservationState [arrowhead=empty];
+ ReservationEvent -> Reservation [label="referencia por ID", style=dashed];
+ { rank=same; Pending; Confirmed; CheckedIn; Boarded; Cancelled; }
+}

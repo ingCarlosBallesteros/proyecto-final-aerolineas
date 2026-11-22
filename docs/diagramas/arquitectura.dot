@@ -1,0 +1,42 @@
+digraph Arquitectura {
+ graph [rankdir=LR, label="AERO · Arquitectura hexagonal / flujo cliente-servidor", labelloc=t, fontname="Arial", fontsize=23, bgcolor="#ffffff", pad=0.5, nodesep=0.5, ranksep=0.6];
+ node [shape=box, style="rounded,filled", fontname="Arial", fontsize=14, color="#92a5ca", fillcolor="#edf2ff", margin="0.20,0.18"];
+ edge [fontname="Arial", fontsize=11, color="#51647e", arrowsize=0.75];
+ subgraph cluster_client {
+  label="CLIENTE · navegador"; color="#ccd6e9"; style=rounded;
+  View [label="Vista\nindex.html · styles.css\nviews.js"];
+  ControllerJS [label="Control de presentación\napp.js"];
+  API [label="Adaptador de red\napi.js · fetch"];
+  View -> ControllerJS [label="acciones"];
+  ControllerJS -> API [label="solicitudes"];
+ }
+ subgraph cluster_server {
+  label="SERVIDOR · Python"; color="#ccd6e9"; style=rounded;
+  HTTP [label="AirlineHTTPServer\nAirlineRequestHandler\nHTTP / JSON", fillcolor="#dfe8ff"];
+  Controller [label="ApiController\nApplicationPort / AirlineOperations"];
+  subgraph cluster_core {
+   label="NÚCLEO · dominio y casos de uso"; color="#93b7a6"; style="rounded,filled"; fillcolor="#f3faf7";
+   Facade [label="ReservationFacade"];
+   Services [label="FlightService · ReservationService\nPaymentService · QueryService"];
+   Domain [label="Flight · Reservation\nBuilder · Strategy · State", fillcolor="#ddf0e6"];
+   Ports [label="Puertos de salida\nUnitOfWork · Repository\nPublisher · EventSink\nNotificationStore · ReceiptExporter", fillcolor="#fff3d9"];
+   Facade -> Services [label="delega"];
+   Services -> Domain [label="aplica reglas"];
+   Services -> Ports [label="usa contratos"];
+  }
+  SQLite [label="SQLiteStore\nTransacciones + restricciones"];
+  Events [label="EventPublisher\nObserver · cola en memoria"];
+  Notifiers [label="AppNotifier · bandeja SQLite\nEmailNotifier · SMTP opcional"];
+  Export [label="HTMLReservationExporter\nComprobante descargable"];
+  HTTP -> Controller;
+  Controller -> Facade;
+  SQLite -> Ports [label="implementa", style=dashed, arrowhead=empty];
+  Events -> Ports [label="implementa", style=dashed, arrowhead=empty];
+  Export -> Ports [label="implementa", style=dashed, arrowhead=empty];
+  Events -> Notifiers [label="update(event)\ntras commit"];
+ }
+ API -> HTTP [label="HTTP/JSON\nsolicitud / respuesta", dir=both];
+ Database [label="reservas.sqlite3\nDatos persistentes", shape=cylinder, fillcolor="#f7ead7"];
+ SQLite -> Database;
+ Notifiers -> Database [label="avisos locales"];
+}

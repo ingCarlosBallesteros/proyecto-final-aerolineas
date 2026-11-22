@@ -1,0 +1,20 @@
+digraph Estados {
+ graph [rankdir=LR, label="AERO · Máquina de estados de Reservation", labelloc=t, fontsize=22, fontname="Arial", pad=0.5, bgcolor="#ffffff"];
+ node [shape=box, style="rounded,filled", fillcolor="#edf2ff", color="#8c9fc8", fontname="Arial", fontsize=13, margin="0.2,0.18"];
+ edge [fontname="Arial", fontsize=11, color="#50617e"];
+ Inicio [shape=circle, label="", style=filled, fillcolor="#20304c", width=0.18];
+ Pending [label="Pending\nPendiente"];
+ Confirmed [label="Confirmed\nConfirmada"];
+ CheckedIn [label="CheckedIn\nCheck-in realizado"];
+ Boarded [label="Boarded\nAbordada", fillcolor="#ddf0e6"];
+ Cancelled [label="Cancelled\nCancelada", fillcolor="#ffe6e2"];
+ Inicio -> Pending [label="build()"];
+ Pending -> Pending [label="pago / cambio de asiento / upgrade\ncon validaciones del servicio"];
+ Pending -> Confirmed [label="confirm()\n[saldo = 0]"];
+ Pending -> Cancelled [label="cancel()"];
+ Confirmed -> Cancelled [label="cancel()"];
+ Confirmed -> CheckedIn [label="check_in()"];
+ CheckedIn -> Boarded [label="board()"];
+ Cancelled -> Cancelled [label="refund()\n[importe por devolver > 0]"];
+ Note [shape=note, label="Los casos de uso exigen vuelo futuro para cambios\ny transiciones. El reembolso puede registrarse después.\nNo hay transición de salida de Boarded.\nCancelled permite reembolsos, sin volver a estado activo.", fillcolor="#fff3d9"];
+}
